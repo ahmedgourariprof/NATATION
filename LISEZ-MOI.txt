@@ -1,0 +1,11 @@
+SWIMLAB — EPS TERMINALE — NATATION VITESSE
+1. Version autonome : ouvrir index.html dans un navigateur, sans connexion. La conservation des données dépend du navigateur ; faire une sauvegarde Excel régulièrement.
+2. Pour un QR code et l'installation PWA : publier TOUS les fichiers de ce dossier à la racine d'un hébergement HTTPS (par exemple GitHub Pages : créer un dépôt public vide, téléverser les fichiers, Settings > Pages > Deploy from a branch > main / root). Ne jamais téléverser les données élèves. Ouvrir l'adresse publique, le QR code s’affiche automatiquement sur l’accueil et dans QR / Hors ligne. En mode fichier, il pointe vers l’adresse prévue non publiée. Installer puis tester en mode avion. Le premier accès nécessite Internet.
+3. Utiliser uniquement un appareil enseignant dédié pour les données élèves. Espace enseignant non protégé par authentification. Les sauvegardes CSV/Excel contiennent des données scolaires : conserver dans un espace institutionnel sécurisé, ne pas partager publiquement.
+4. Importer CSV, TXT, XLSX moderne (première feuille), ou copier-coller. En cas d'échec XLSX, exporter CSV UTF-8 depuis Pronote/Excel. Vérifier le barème de chaque élève.
+5. Le référentiel Pierre Loti V1 est reproduit pour les seuils. Le calcul prend le palier effectivement atteint sans arrondi favorable. Cette convention, non explicitée dans la fiche, doit être confirmée par l'équipe EPS. Les AFL2/3 sont saisis et validés par le professeur. Les leçons et schémas sont des propositions pédagogiques, à adapter.
+6. Pas de synchronisation entre appareils, pas de serveur de données, pas de vidéo externe. Les justificatifs sont suivis par statut/date/référence, sans documents médicaux.
+
+V3 : Fiche CCF, Chrono CCF, Tableau général et export Excel XLSX hors connexion. V4 : sauvegarde intégrale Excel (.xlsx) réimportable, avec résultats de toutes les classes en feuille 1 et données complètes en feuille 2. Ne pas modifier la feuille Sauvegarde complète. Les anciennes sauvegardes JSON restent importables pour migration uniquement.
+
+V5 : espace enseignant > Ordre de passage > choisir N1/N2/N3 > ouvrir tablette eleve. Chaque mesure apparait dans le tableau general. Sauvegarde XLSX. Tablette sous surveillance ; pas de synchronisation entre appareils.

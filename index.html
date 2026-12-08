@@ -1,0 +1,1384 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b3653"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>SwimLab · Pierre Loti</title><style>
+:root{--navy:#092e48;--blue:#087c99;--aqua:#11a8a6;--bg:#eef6f8;--ink:#17364a;--muted:#587080;--line:#d4e4e8;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px system-ui,-apple-system,sans-serif;color:var(--ink)}header{background:linear-gradient(115deg,#092e48,#075d78);color:white;padding:24px max(18px,calc((100% - 1140px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{margin:0;font-size:32px;letter-spacing:-1px}header small{color:#c0e8ef}nav{position:sticky;top:0;z-index:4;background:white;border-bottom:1px solid var(--line);display:flex;gap:5px;padding:9px;overflow:auto;justify-content:safe center}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;background:var(--blue);color:white;font-weight:650;min-height:44px}button.secondary{background:#e1f0f2;color:var(--navy)}button.danger{background:#a02c36}button:disabled{opacity:.5;cursor:not-allowed}nav button{white-space:nowrap;background:transparent;color:var(--ink)}nav button.active{background:var(--navy);color:white}main{max-width:1140px;margin:auto;padding:18px}h2{font-size:26px;margin:0 0 12px}h3{margin:0 0 10px}p{line-height:1.55;margin:8px 0}small,.muted{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;margin:12px 0;box-shadow:0 3px 10px #12364a07}.hero{background:linear-gradient(120deg,#0b3653,#087e95);color:white;padding:25px;border-radius:20px;margin-bottom:18px}.hero p{color:#d8f3f4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid .card{margin:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.metric{font-size:32px;font-weight:800;color:var(--blue)}.tag{display:inline-block;padding:5px 10px;border-radius:25px;background:#e2f5f2;font-size:13px;font-weight:700;color:#08696d}.warn{padding:12px;background:#fff5de;border-left:4px solid #b77b16;border-radius:8px;color:#694a11}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:middle}th{background:#e7f1f4;white-space:nowrap}label{display:block;font-size:13px;font-weight:700;margin:8px 0 4px}input,select,textarea{border:1px solid #a9c1ca;border-radius:9px;padding:10px;background:white;color:var(--ink);max-width:100%;min-height:42px}input[type=number]{width:100px}input[type=checkbox]{min-height:0;accent-color:var(--blue)}textarea{width:100%;min-height:85px}details{background:#fff;border:1px solid var(--line);border-radius:13px;margin:9px 0;padding:14px}summary{cursor:pointer;font-weight:750}ul,ol{padding-left:22px;line-height:1.55}.lessonnum{font-size:12px;font-weight:bold;color:var(--blue);letter-spacing:1px}.progress{height:10px;background:#dcebef;border-radius:8px;overflow:hidden}.progress span{display:block;background:var(--aqua);height:100%}.diagram{width:100%;max-width:520px;background:#e1f5f8;border-radius:12px;display:block;margin:8px auto}.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tabbar button.active{background:var(--navy);color:white}.notice{background:#f0fbfa;padding:12px;border-radius:9px}.timer{font-size:44px;font-variant-numeric:tabular-nums;font-weight:800}.foot{padding:15px;text-align:center;font-size:12px;color:var(--muted)}.printonly{display:none}@media(max-width:550px){main{padding:12px}h1{font-size:26px}h2{font-size:23px}header{padding:18px}nav{justify-content:flex-start}.grid{grid-template-columns:1fr}.card{padding:14px}}@media print{header,nav,button,.noprint,.foot{display:none!important}body,main{background:white;padding:0} .card{box-shadow:none;break-inside:avoid}.printonly{display:block}input,select,textarea{border:0;padding:0} }
+.qrpanel{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}.qrpanel canvas{width:180px;height:auto;max-width:100%;display:block;image-rendering:pixelated;border:1px solid var(--line);border-radius:9px;margin:auto}.qrpanel .qrnote{font-size:13px;overflow-wrap:anywhere}.qrpanel h3{margin-bottom:5px}@media(max-width:550px){.qrpanel{grid-template-columns:1fr;text-align:center}.qrpanel .row{justify-content:center}}.racegrid{margin:14px 0}.racecard{border-top:4px solid var(--blue)}.racecard select,.raceinput{width:100%}.racepick{margin:12px 0}.raceclock{background:#f0fbfa}.startbig{min-height:60px;font-size:17px}.resulttable{min-width:1450px}.resulttable td{padding:7px 5px}.resulttable .tableinput{width:76px;padding:7px;min-height:36px}.resulttable select{padding:6px;min-height:36px}.resulttable th:first-child,.resulttable .namecol{position:sticky;left:0;background:#f4fafb;z-index:1;min-width:150px}.resulttable th:first-child{z-index:2;background:#e7f1f4}.linklike{background:none;color:var(--navy);padding:3px;text-align:left;min-height:36px}.tiny{min-height:28px;padding:3px 7px;font-size:13px;background:#e1f0f2;color:var(--navy);display:block;margin-top:3px}.strokeLabel{display:block;max-width:100px;font-size:11px}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.totalcell{font-weight:800;color:var(--blue)}@media print{@page{size:A4 landscape;margin:8mm}body.printresults .tabbar,body.printresults main>h2,body.printresults main>.warn,body.printresults main>.card.row{display:none!important}.printresults .scroll{overflow:visible}.printresults .resulttable{min-width:0;width:100%;font-size:8px;table-layout:auto}.printresults .resulttable td,.printresults .resulttable th{padding:3px 2px;white-space:normal}.printresults .resulttable .namecol,.printresults .resulttable th:first-child{position:static;min-width:0}.printresults .resulttable input,.printresults .resulttable select{width:100%;font-size:8px;min-height:0;padding:0;appearance:none}.printresults .resulttable .strokeLabel{font-size:7px}.printresults .card{break-inside:auto;padding:0;border:0}.printresults tr{break-inside:avoid}.printresults thead{display:table-header-group}}</style></head><body><header><div><small>LYCÉE FRANÇAIS PIERRE LOTI · EPS · TERMINALE</small><h1>🌊 SwimLab</h1><div>Natation vitesse · CA1</div></div><div><button class="secondary" id="mode" onclick="toggleMode()">Espace enseignant</button><div id="connection" style="font-size:12px;margin-top:7px"></div></div></header><nav id="nav"></nav><main id="main"></main><div class="foot">SwimLab V5 · Référentiel local Pierre Loti V1 · Données enregistrées uniquement sur cet appareil</div>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=[72,70,69,67,66,64,62,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43],G=[62,60,58,56,54,53,52,51,50,49,48,47,45,44,43,42,41,40,39,38,37,36,35,34,33],B=Array.from({length:25},(_,i)=>41-i), choices=[[4,4],[6,2],[2,6]], nages=['Crawl','Brasse','Dos','Papillon'];
+const score=(v,arr)=>Math.max(0,arr.reduce((s,t,i)=>v<=t?i/4:s,0)); const fmt=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2}); const timeFmt=v=>v>=60?`${Math.floor(v/60)}′${String(Math.round(v%60)).padStart(2,'0')}″`:`${v}″`;const parseTime=v=>{let t=String(v??'').trim().replace(',','.');if(!t)return NaN;if(t.includes(':')){let a=t.split(':');if(a.length!==2||!/^\d+$/.test(a[0])||!/^\d+(\.\d+)?$/.test(a[1])||+a[1]>=60)return NaN;return +a[0]*60 + +a[1]}return /^\d+(\.\d+)?$/.test(t)?+t:NaN};
+const defaults={classes:[],current:'',logs:{},marks:{},journals:{},done:{},personal:{},date:new Date().toLocaleDateString('en-CA')};let db;try{db={...defaults,...JSON.parse(localStorage.getItem('swimlab-v1')||'{}')}}catch(e){db=structuredClone(defaults)};let storeOK=true;function save(){try{localStorage.setItem('swimlab-v1',JSON.stringify(db))}catch(e){storeOK=false;alert('Stockage indisponible : exportez une sauvegarde avant de quitter.')}};let teacher=false, page='home', sub='classes', selectedLesson=1, selectedTutor=0, sim={sex:'F',n1:'',n2:'',n3:'',arms:'',choice:'0',a2:'',a3:''}; const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};if(!/^\d{4}-\d{2}-\d{2}$/.test(db.date))db.date=today();
+const lessons=[
+['Diagnostic et sécurité','Établir son profil de nageur','2 × 25 m souples puis 4 × 25 m progressifs','2 × 50 m à allure contrôlée ; relever temps et coups de bras sur 25 m crawl. Observer l’alignement.','Noter le temps, les coups de bras, le ressenti et un objectif.','AFL1 · AFL2 · AFL3'],
+['Respiration et équilibre','Stabiliser le corps et expirer dans l’eau','4 × 25 m avec expiration continue','4 × 25 m crawl en variant le rythme respiratoire selon le confort ; 2 × 50 m en gardant la tête alignée.','Choisir et fixer la répartition AFL2/AFL3 ; comparer deux essais.','AFL1 · AFL2'],
+['Propulsion et amplitude','Trouver une prise d’appui efficace','4 × 25 m souples avec attention aux appuis','6 × 25 m crawl : alternance éducatif et nage complète ; compter les coups de bras et chronométrer.','Chercher le meilleur compromis temps / coups de bras.','AFL1 · AFL3'],
+['Départ et coulée','Entrer dans l’eau et reprendre la nage sans perte de vitesse','Départs dans l’eau et 4 × 25 m','Ateliers départ dans l’eau ; plongeon seulement sur autorisation et profondeur adaptée ; 4 × 25 m chronométrés.','Observer alignement, entrée et reprise de nage.','AFL1 · AFL3'],
+['Brasse et dos','Coordonner les actions propulsives dans deux nages','2 × 25 m brasse, 2 × 25 m dos','4 × 25 m de chaque nage ; 2 × 50 m avec transition à 25 m.','Identifier un point technique à améliorer pour chaque nage.','AFL1 · AFL2'],
+['Papillon et transitions','Ondulation, coordination et changement de nage','4 × 25 m en alternant nages maîtrisées','Ateliers ondulation et papillon adapté au niveau ; 4 × 50 m deux nages, récupération suffisante.','Déterminer des combinaisons de nages réalistes.','AFL1 · AFL3'],
+['Vitesse et fréquence','Accélérer en conservant l’efficacité','4 × 25 m progressifs','6 × 25 m rapides avec récupération adaptée ; 2 × 50 m à allure cible.','Comparer temps, amplitude et qualité technique.','AFL1 · AFL2'],
+['Construire sa stratégie','Préparer N1, N2 et N3','Échauffement autonome validé par le professeur','Répéter les deux combinaisons et la nage libre ; définir la course observée en crawl.','Rédiger le programme personnel et assumer deux ou trois fonctions.','AFL2 · AFL3'],
+['Épreuve blanche','Réaliser le protocole et fiabiliser les mesures','Échauffement individuel puis collectif','3 × 50 m chronométrés, récupération 10 min entre chaque ; relever les coups de bras sur le 25 m crawl choisi.','Calculer la note indicative et définir une dernière priorité.','AFL1 · AFL2 · AFL3'],
+['Évaluation finale','Produire sa meilleure performance maîtrisée','Échauffement adapté à soi et à l’épreuve','N1 et N2 : deux nages, au moins une différente entre les deux ; N3 nage libre ; 10 min entre 50 m.','Valider le carnet, les rôles et les résultats avec l’enseignant.','AFL1 · AFL2 · AFL3']];
+const tutorials=[
+['Plongeon','départ','Pieds stables, regard vers la zone d’entrée.','Pousser sur les jambes, mains jointes devant la tête.','Entrer gainé puis reprendre la nage dès que nécessaire.','Départ dans l’eau si la profondeur ou les consignes ne permettent pas le plongeon. Ne jamais plonger sans autorisation.'],
+['Crawl : coups de bras','crawl','Entrer la main devant l’épaule, sans croiser.','Prendre appui avec l’avant-bras et pousser l’eau vers les pieds.','Ramener le bras relâché ; compter chaque bras comme un coup.','Éducatif : 25 m souples en recherchant des appuis efficaces, puis 25 m chronométrés.'],
+['Respiration','resp','Expirer progressivement dans l’eau.','Tourner la tête avec le roulis, sans la soulever.','Inspirer brièvement puis replacer le visage dans l’eau.','Respirer selon ses besoins. Pas d’apnée prolongée ni d’hyperventilation.'],
+['Équilibration','align','Regarder vers le fond en crawl, vers le haut en dos.','Gainer le tronc et maintenir les hanches proches de la surface.','Battements souples et réguliers, issus de la hanche.','Comparer deux 25 m en observant la position du bassin.'],
+['Brasse','brasse','Tirer les bras sans aller trop loin vers l’arrière.','Inspirer puis ramener les bras et armer les jambes.','Fouetter les pieds vers l’extérieur puis serrer les jambes et glisser.','Repère : tirer – respirer – pousser – glisser.'],
+['Dos crawlé','dos','Oreilles dans l’eau, regard vers le plafond.','Alterner les bras avec rotation des épaules.','Battements continus, sans pédaler.','Vérifier la distance au mur et les repères du bassin.'],
+['Papillon','papillon','Onduler à partir du tronc sans forcer le bas du dos.','Tirer avec les deux bras et ramener ensemble.','Coordonner les battements et respirer brièvement.','Ateliers courts et adaptés ; ne pas poursuivre en cas de douleur.'],
+['Virage et reprise','virage','Approcher le mur en gardant des repères.','Respecter les règles de la nage et du changement.','Pousser en position profilée puis reprendre la nage.','Brasse/papillon : toucher à deux mains simultanément selon les règles de la nage.']];
+const afl2=['Échauffement désordonné, performance en régression, programme non respecté.','Échauffement stéréotypé, performances aléatoires, programme partiellement respecté.','Échauffement adapté, direction d’un petit groupe, performances stables ou en légère progression, programme respecté.','Échauffement adapté à soi et à l’effort, direction de groupe, progression et proposition de nouveaux exercices.'];const judge=['Règlement partiellement connu, erreurs de chronométrage, investissement aléatoire.','Règlement globalement connu et appliqué, approximations et difficulté à le faire respecter.','Règlement connu, appliqué et fait respecter ; fonction officielle menée avec application et chronométrage précis.','Aide les autres à assumer leurs rôles ; plusieurs fonctions maîtrisées avec précision.'];const observer=['Relevés erronés ou inexploitables, manque d’attention.','Relevés partiellement corrects, difficultés de suivi et de données qualitatives.','Relevés fiables, exploitables quantitativement et qualitativement.','Concentration optimale, relevés entièrement fiables et utiles à la progression.'];
+function toggleMode(){if(pupilRun!==null){alert('Arrêtez le chronomètre élève.');return}if(raceRun){alert('Arrêtez le chronomètre CCF avant de quitter.');return}let wasPassage=page==='passage';teacher=!teacher;page=teacher?'teacher':'home';if(teacher&&wasPassage)sub='results';render()}function go(p){if(pupilRun!==null&&p!=='passage'){alert('Arrêtez le chronomètre élève.');return}if(raceRun&&p!=='teacher'){alert('Arrêtez le chronomètre CCF avant de quitter.');return}page=p;render();window.scrollTo(0,0)}function render(){ $('mode').textContent=teacher?'Espace élève':'Espace enseignant';let tabs=[['home','Accueil'],['lessons','10 leçons'],['tutos','Tutoriels'],['bar','Barème / AFL'],['sim','Simulateur'],['tools','Outils'],['install','QR / Hors ligne']];if(teacher)tabs.push(['teacher','Gestion classe']);else tabs.splice(1,0,['passage','Mon passage']);$('nav').innerHTML=tabs.map(([k,t])=>`<button class="${page===k?'active':''}" onclick="go('${k}')">${t}</button>`).join('');let fn={home:home,lessons:lessonView,tutos:tutoView,bar:barView,sim:simView,tools:toolsView,install:installView,teacher:teacherView,passage:pupilView}[page];$('main').innerHTML=fn();if(page==='sim')calcSim();if(page==='home'||page==='install')initShareQR();if(page==='tools')updateTimer();if(page==='teacher'&&sub==='results')updateResultStats();if(page==='teacher'&&sub==='chrono')ccfUpdate();updateConnection()}
+function home(){let done=Object.values(db.done).filter(Boolean).length;return `<div class="hero"><div class="tag">CA1 · Terminale · Bac</div><h2 style="margin-top:14px">Nage plus vite. Nage mieux.</h2><p>3 × 50 m, trois courses, un objectif : améliorer ta vitesse et ton efficacité.</p><button class="secondary" onclick="go('lessons')">Commencer la séquence →</button></div>${sharePanel()}<div class="grid">${[['10 leçons','Un parcours progressif et un carnet personnel.','lessons','🏊'],['8 tutoriels','Gestes techniques illustrés, sans Internet.','tutos','🎯'],['Calcul du bac','Temps, coups de bras et AFL.','sim','⏱'],['Chrono & observateur','Mesurer, compter et conseiller.','tools','📋']].map(([t,d,p,i])=>`<div class="card"><div style="font-size:28px">${i}</div><h3>${t}</h3><p>${d}</p><button class="secondary" onclick="go('${p}')">Ouvrir</button></div>`).join('')}</div><div class="card"><div class="row between"><h3>Mon parcours</h3><b>${done}/10</b></div><div class="progress"><span style="width:${done*10}%"></span></div><p class="muted">Progression enregistrée sur cet appareil uniquement.</p></div><div class="warn">Utilisation au bord du bassin uniquement dans une zone autorisée. La sécurité et les consignes du professeur priment sur l’application.</div>`}
+function lessonView(){return `<h2>Les 10 leçons</h2><p>Propositions pédagogiques à adapter au niveau, au bassin et aux conditions de sécurité.</p><div class="grid">${lessons.map((l,i)=>`<div class="card"><div class="lessonnum">LEÇON ${String(i+1).padStart(2,'0')} ${db.done[i+1]?' · ✓ Réalisée':''}</div><h3>${l[0]}</h3><p>${l[1]}</p><span class="tag">${l[5]}</span><p><button class="secondary" onclick="selectedLesson=${i+1};showLesson()">Voir la séance</button></p></div>`).join('')}</div><div id="lessonDetail"></div>`}
+function showLesson(){let i=selectedLesson,l=lessons[i-1],j=db.personal[i]||{};$('lessonDetail').innerHTML=`<div class="card"><div class="lessonnum">LEÇON ${i}</div><h2>${l[0]}</h2><h3>Objectif</h3><p>${l[1]}</p><h3>Échauffement</h3><p>${l[2]}</p><h3>Situations de travail</h3><p>${l[3]}</p><h3>Trace dans le carnet</h3><p>${l[4]}</p><div class="grid"><div><label>Temps repère (secondes)</label><input id="jt" type="number" min="1" step="0.01" value="${esc(j.time)}"></div><div><label>Coups de bras / 25 m crawl</label><input id="jb" type="number" min="1" value="${esc(j.arms)}"></div><div><label>Ressenti /10</label><input id="jr" type="number" min="0" max="10" value="${esc(j.feel)}"></div></div><label>Mon bilan et mon objectif</label><textarea id="jn">${esc(j.note)}</textarea><button onclick="saveLesson()">Enregistrer le carnet</button> <button class="secondary" onclick="print()">Imprimer</button><p id="lessonstatus"></p></div>`;$('lessonDetail').scrollIntoView({behavior:'smooth'})}function saveLesson(){db.personal[selectedLesson]={time:$('jt').value,arms:$('jb').value,feel:$('jr').value,note:$('jn').value};db.done[selectedLesson]=true;save();$('lessonstatus').textContent='Carnet enregistré sur cet appareil. ✓'}
+function diagram(type){let poses={départ:['M58 45 L105 58 L153 82','M105 58 L70 91 L50 91','M105 58 L83 30 L62 25','M105 58 L143 49 L171 57'],crawl:['M80 79 L147 78 L212 79','M144 78 L122 105 L85 105','M144 78 L172 41 L213 62','M80 79 L45 65 L17 76'],resp:['M80 79 L147 78 L212 79','M144 78 L122 105 L85 105','M144 78 L172 41 L213 62','M80 79 L45 65 L17 76'],align:['M80 79 L147 78 L212 79','M144 78 L190 80 L228 80','M144 78 L190 75 L228 75','M80 79 L42 79 L15 79'],brasse:['M80 79 L147 78 L212 79','M144 78 L118 105 L162 106','M144 78 L118 51 L162 50','M80 79 L55 52 L15 77'],dos:['M80 79 L147 78 L212 79','M144 78 L124 105 L85 105','M144 78 L144 32 L180 18','M80 79 L45 65 L17 76'],papillon:['M80 89 Q111 55 147 78 T212 79','M144 78 L120 36 L176 32','M144 78 L120 108 L176 109','M80 89 L43 63 L15 75'],virage:['M85 70 Q110 20 147 78 L212 79','M144 78 L190 80 L228 80','M144 78 L190 75 L228 75','M85 70 L44 85 L15 85']}[type];return `<svg class="diagram" viewBox="0 0 300 145" role="img" aria-label="Schéma simplifié du mouvement"><path d="M0 80 Q15 74 30 80 T60 80 T90 80 T120 80 T150 80 T180 80 T210 80 T240 80 T270 80 T300 80" fill="none" stroke="#39a4ba" stroke-width="2"/><rect x="0" y="83" width="300" height="62" fill="#bce5ed" opacity=".55"/>${poses.map((p,i)=>`<path d="${p}" fill="none" stroke="${i===0?'#0b3653':'#087c99'}" stroke-width="${i===0?9:6}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}<circle cx="${type==='départ'?159:229}" cy="${type==='départ'?81:74}" r="12" fill="#f1bf88" stroke="#0b3653" stroke-width="2"/><path d="M195 18 H265 l-12 -8 m12 8 l-12 8" fill="none" stroke="#087c99" stroke-width="3"/><text x="10" y="132" fill="#416373" font-size="10">Schéma repère · non à l’échelle</text></svg>`}
+function tutoView(){return `<h2>Gestes techniques</h2><p>Des fiches courtes, illustrées et accessibles hors ligne.</p><div class="grid">${tutorials.map((t,i)=>`<div class="card"><h3>${t[0]}</h3>${diagram(t[1])}<ol>${t.slice(2,5).map(s=>`<li>${s}</li>`).join('')}</ol><p class="notice">${t[5]}</p></div>`).join('')}</div>`}
+function barView(){return `<h2>Référentiel bac · Pierre Loti V1</h2><div class="card"><h3>AFL1 · /12</h3><p>« S’engager pour produire une performance maximale à l’aide de techniques efficaces, en gérant les efforts musculaires et respiratoires nécessaires et en faisant le meilleur compromis entre l’accroissement de vitesse d’exécution et de précision. »</p><ol><li>N1 : 50 m, deux nages choisies parmi crawl, brasse, dos, papillon.</li><li>N2 : 50 m, deux nages dont au moins une différente de N1.</li><li>N3 : 50 m nage libre.</li></ol><p>Récupération de 10 min entre chaque 50 m. Moyenne des trois temps /6 + coups de bras sur 25 m crawl /6 (course choisie au début de l’épreuve ; un cycle = deux coups).</p><div class="scroll"><table><thead><tr><th>Note /6</th><th>Garçons</th><th>Filles</th><th>Coups /25 m</th></tr></thead><tbody>${G.map((g,i)=>`<tr><td>${fmt(i/4)}</td><td>${timeFmt(g)}</td><td>${timeFmt(F[i])}</td><td>${B[i]}</td></tr>`).join('')}</tbody></table></div><p class="muted">Convention du simulateur : palier atteint, sans interpolation ni arrondi favorable du temps moyen. En dessous du premier palier : 0 ; au-delà du meilleur : 6. À valider par l’équipe EPS.</p></div><div class="card"><h3>AFL2 · S’entraîner, individuellement et collectivement, pour réaliser une performance.</h3>${rubric(afl2)}<h3>AFL3 · Choisir et assumer les rôles qui permettent un fonctionnement collectif solidaire.</h3><h4>Juge (starter, chronométreur, juge de nage)</h4>${rubric(judge)}<h4>Observateur</h4>${rubric(observer)}<p>Deux ou trois fonctions proposées ; répartition des 8 points fixée au deuxième cours après distribution du carnet.</p><div class="scroll"><table><tr><th>Choix</th><th>AFL2</th><th>AFL3</th></tr>${choices.map((c,i)=>`<tr><td>${i+1}</td><td>/${c[0]}</td><td>/${c[1]}</td></tr>`).join('')}</table></div><h4>Plages de notes par degré</h4><table><tr><th>Maximum</th>${[1,2,3,4].map(i=>`<th>D${i}</th>`).join('')}</tr>${[2,4,6].map(m=>`<tr><td>/${m}</td>${[0,1,2,3].map(d=>`<td>${fmt(d*m/4)}–${fmt((d+1)*m/4)}</td>`).join('')}</tr>`).join('')}</table></div>`}function rubric(a){return `<div class="grid">${a.map((t,i)=>`<div class="notice"><b>Degré ${i+1}</b><p>${t}</p></div>`).join('')}</div>`}
+function fields(m,prefix,handler){return `<div class="grid"><div><label>Barème</label><select id="${prefix}sex" onchange="${handler}"><option value="F" ${m.sex==='F'?'selected':''}>Filles</option><option value="G" ${m.sex==='G'?'selected':''}>Garçons</option></select></div>${[1,2,3].map(i=>`<div><label>N${i} (s ou min:ss)</label><input id="${prefix}n${i}" inputmode="decimal" placeholder="52,5" value="${esc(m['n'+i])}" oninput="${handler}"></div>`).join('')}<div><label>Coups de bras /25 m crawl</label><input id="${prefix}arms" type="number" min="1" step="1" value="${esc(m.arms)}" oninput="${handler}"></div><div><label>Choix AFL2 / AFL3</label><select id="${prefix}choice" onchange="${handler}">${choices.map((c,i)=>`<option value="${i}" ${+m.choice===i?'selected':''}>${c[0]} / ${c[1]}</option>`).join('')}</select></div><div><label>AFL2 · note validée</label><input id="${prefix}a2" type="number" min="0" step="0.25" value="${esc(m.a2)}" oninput="${handler}"></div><div><label>AFL3 · note validée</label><input id="${prefix}a3" type="number" min="0" step="0.25" value="${esc(m.a3)}" oninput="${handler}"></div></div>`}function readFields(p){return Object.fromEntries(['sex','n1','n2','n3','arms','choice','a2','a3'].map(k=>[k,$(p+k).value]))}function compute(m){let ts=[m.n1,m.n2,m.n3].map(parseTime),mean=ts.every(t=>Number.isFinite(t)&&t>0)?ts.reduce((a,b)=>a+b,0)/3:null,arms=+m.arms,tech=Number.isInteger(arms)&&arms>0?score(arms,B):null,perf=mean===null||!['F','G'].includes(m.sex)?null:score(mean,m.sex==='G'?G:F),afl1=perf===null||tech===null?null:perf+tech,c=choices[+m.choice]||choices[0],a2=String(m.a2??'').trim()===''?null:+m.a2,a3=String(m.a3??'').trim()===''?null:+m.a3,valid=a2!==null&&a3!==null&&a2>=0&&a2<=c[0]&&a3>=0&&a3<=c[1];return{mean,perf,tech,afl1,total:afl1!==null&&valid?afl1+a2+a3:null,c,invalid:(a2!==null&&(a2<0||a2>c[0]))||(a3!==null&&(a3<0||a3>c[1]))}}function result(m){let r=compute(m),v=(n,max)=>n===null?'—':`${fmt(n)} / ${max}`;return `<div class="grid" style="margin-top:14px">${[['Moyenne 50 m',r.mean===null?'—':fmt(r.mean)+' s'],['Performance',v(r.perf,6)],['Indice technique',v(r.tech,6)],['AFL1',v(r.afl1,12)],['Total indicatif',v(r.total,20)]].map(([t,n])=>`<div class="notice"><small>${t}</small><div class="metric">${n}</div></div>`).join('')}</div>${r.invalid?'<p class="warn">Notes AFL2/AFL3 hors limites du choix.</p>':''}<p class="muted">AFL2 max. ${r.c[0]} · AFL3 max. ${r.c[1]}. Les notes doivent être validées par l’enseignant.</p>`}function simView(){return `<h2>Simulateur du bac</h2><div class="card"><p>Entre les trois temps chronométrés et le nombre de coups de bras. Le résultat est indicatif. Pour enregistrer une mesure dans la classe, utilise « Mon passage ».</p>${fields(sim,'s','calcSim()')}<div id="simresult"></div></div>`}function calcSim(){sim=readFields('s');$('simresult').innerHTML=result(sim)}
+let started=0,elapsed=0,clock=null,armsCount=0;function toolsView(){return `<h2>Chronomètre et observation</h2><div class="grid"><div class="card"><h3>Chronomètre</h3><div id="timer" class="timer">00:00.00</div><div class="row"><button onclick="startTimer()">Départ</button><button onclick="stopTimer()">Stop</button><button class="secondary" onclick="resetTimer()">Reset</button></div><p class="muted">Mesure indicative : déclencher au signal et arrêter à l’arrivée.</p></div><div class="card"><h3>Compteur de coups de bras</h3><div id="count" class="timer">${armsCount}</div><button onclick="armsCount++;$('count').textContent=armsCount">+ 1 coup</button> <button class="secondary" onclick="armsCount=Math.max(0,armsCount-1);$('count').textContent=armsCount">− 1</button> <button class="secondary" onclick="armsCount=0;$('count').textContent=0">Reset</button><p>Un cycle de crawl = deux coups de bras.</p></div></div><div class="card"><h3>Fiche d’observation</h3><label>Temps mesuré</label><input id="ot" placeholder="secondes"><label>Coups de bras</label><input id="ob" type="number" min="1"><label>Observations (équilibre, respiration, appuis, départ)</label><textarea id="on"></textarea><button onclick="exportObservation()">Exporter la fiche</button> <button class="secondary" onclick="print()">Imprimer</button></div><div class="card"><h3>Les rôles</h3><p><b>Starter :</b> donne le signal convenu. <b>Chronométreur :</b> relève le temps précisément. <b>Juge de nage :</b> vérifie le respect du protocole. <b>Observateur :</b> relève les coups de bras, observe et formule un conseil précis.</p></div>`}function updateTimer(){if(!$('timer'))return;let t=elapsed+(started?performance.now()-started:0),m=Math.floor(t/60000),s=Math.floor(t/1000)%60,cs=Math.floor(t/10)%100;$('timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`}function startTimer(){if(!started){started=performance.now();clock=setInterval(updateTimer,31)}}function stopTimer(){if(started){elapsed+=performance.now()-started;started=0;clearInterval(clock);updateTimer();if($('ot'))$('ot').value=(elapsed/1000).toFixed(2);if($('ob'))$('ob').value=armsCount||''}}function resetTimer(){started=0;elapsed=0;clearInterval(clock);updateTimer()}function exportObservation(){download('observation.csv',csv([['Temps','Coups','Conseil'],[$('ot').value,$('ob').value,$('on').value]]),'text/csv')}
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);const cls=()=>db.classes.find(c=>c.id===db.current);let studentId='';const student=()=>cls()?.students.find(s=>s.id===studentId);const key=(s)=>`${db.current}:${s.id}`;const attKey=()=>`${db.current}:${db.date}`;function download(name,body,type='application/json'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n')}
+function teacherView(){if(!teacher)return home();let c=cls();return `<h2>Gestion enseignant</h2><div class="warn">Tablette partagée sous surveillance du professeur : l’espace enseignant n’est pas protégé par authentification. Ne laissez pas les élèves y accéder librement. Ne pas saisir de diagnostic ni de document médical ; noter uniquement le statut du justificatif, sa date et une référence administrative.</div><div class="card row"><label>Classe active</label><select onchange="if(raceRun){this.value=db.current;alert('Arrêtez le chronomètre CCF.');return}db.current=this.value;studentId='';save();render()"><option value="">Choisir une classe</option>${db.classes.map(c=>`<option value="${c.id}" ${c.id===db.current?'selected':''}>${esc(c.name)} (${c.students.length})</option>`).join('')}</select><button class="secondary" onclick="newClass()">+ Classe</button><button class="secondary" onclick="backup()">Sauvegarder toutes les classes (.xlsx)</button><label class="noprint">Restaurer une sauvegarde Excel <input type="file" accept=".xlsx" onchange="restore(this.files[0])"></label></div><div class="tabbar">${[['classes','Élèves / import'],['attendance','Appel'],['exempt','Dispenses'],['marks','Fiche CCF'],['chrono','Chrono CCF'],['queue','Ordre de passage'],['results','Tableau général'],['journal','Carnet / AFL']].map(([v,t])=>`<button class="secondary ${sub===v?'active':''}" onclick="if(raceRun&&'${v}'!=='chrono'){alert('Arrêtez le chronomètre CCF.');return}sub='${v}';render()">${t}</button>`).join('')}</div>${!c?'<div class="card">Créez ou choisissez une classe pour commencer.</div>':({classes:classView,attendance:attendanceView,exempt:exemptView,marks:marksView,chrono:raceClockView,queue:queueView,results:resultsView,journal:journalView}[sub])()}`}
+function newClass(){if(raceRun){alert('Arrêtez le chronomètre CCF.');return}let name=prompt('Nom de la classe (ex. Terminale A)');if(!name?.trim())return;let c={id:uid(),name:name.trim(),students:[]};db.classes.push(c);db.current=c.id;save();render()}function addStudent(){let name=$('newname').value.trim();if(!name)return;cls().students.push({id:uid(),name,sex:$('newsex').value,disp:{}});save();render()}function editStudent(id,field,v){let s=cls().students.find(s=>s.id===id);if(field==='name'&&!v.trim())return;s[field]=v;save()}function removeStudent(id){if(!confirm('Retirer cet élève de la classe ? Ses données associées seront supprimées.'))return;let c=cls(),s=c.students.find(s=>s.id===id);delete db.marks[key(s)];delete db.journals[key(s)];for(let [k,v] of Object.entries(db.logs))if(k.startsWith(c.id+':'))delete v[id];c.students=c.students.filter(s=>s.id!==id);save();render()}
+function classView(){return `<div class="card"><h3>Importer une liste Pronote</h3><p>CSV, XLSX (première feuille), TXT ou copier-coller. Colonnes : Nom, Prénom, Sexe (F/G ou F/M). Les lignes sans sexe restent à vérifier.</p><input type="file" accept=".csv,.txt,.xlsx" onchange="importFile(this.files[0])"><p><textarea id="paste" placeholder="Nom;Prénom;Sexe&#10;DUPONT;Camille;F"></textarea></p><button onclick="importText($('paste').value)">Importer les lignes</button> <button class="secondary" onclick="download('modele_classe.csv',csv([['Nom','Prénom','Sexe']]),'text/csv')">Modèle CSV</button><p id="importstatus"></p></div><div class="card"><h3>${esc(cls().name)} · ${cls().students.length} élèves</h3><div class="row"><input id="newname" placeholder="Nom Prénom"><select id="newsex"><option value="">À vérifier</option><option value="F">Fille</option><option value="G">Garçon</option></select><button onclick="addStudent()">Ajouter</button></div><div class="scroll"><table><tr><th>Nom et prénom</th><th>Barème</th><th></th></tr>${cls().students.map(s=>`<tr><td><input value="${esc(s.name)}" onchange="editStudent('${s.id}','name',this.value)"></td><td><select onchange="editStudent('${s.id}','sex',this.value)">${[['','À vérifier'],['F','Fille'],['G','Garçon']].map(([v,t])=>`<option value="${v}" ${s.sex===v?'selected':''}>${t}</option>`).join('')}</select></td><td><button class="danger" onclick="removeStudent('${s.id}')">Retirer</button></td></tr>`).join('')}</table></div></div>`}
+function parseRows(t){let lines=t.replace(/^\ufeff/,'').trim(),first=lines.split(/\r?\n/)[0]||'',sep=first.includes('\t')?'\t':first.includes(';')?';':first.includes(',')?',':null;if(!sep)return lines.split(/\r?\n/).filter(Boolean).map(s=>[s]);let rows=[],row=[],cell='',quoted=false;for(let i=0;i<lines.length;i++){let c=lines[i];if(c==='"'){if(quoted&&lines[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(!quoted&&c===sep){row.push(cell);cell=''}else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&lines[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);rows.push(row);return rows}const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();function importRows(rows){if(!rows.length)return;let head=rows[0].map(norm),ni=head.findIndex(x=>['nom','nom de famille','nom prenom','nom et prenom','eleve'].includes(x)),pi=head.findIndex(x=>['prenom','prenoms'].includes(x)),si=head.findIndex(x=>['sexe','genre','civilite'].includes(x)),has=ni>=0||pi>=0||si>=0;let c=cls(),count=0;for(let r of rows.slice(has?1:0)){let name=(has?[r[ni>=0?ni:0],pi>=0?r[pi]:'']:[r[0],r.length>2?r[1]:'']).filter(Boolean).join(' ').trim(),sx=norm(has?(si>=0?r[si]:''):(r.length>2?r[2]:r[1]));if(!name||c.students.some(s=>norm(s.name)===norm(name)))continue;let sex=['f','fille','feminin','mme'].includes(sx)?'F':['g','m','garcon','masculin','m.'].includes(sx)?'G':'';c.students.push({id:uid(),name,sex,disp:{}});count++}save();render();alert(`${count} élève(s) ajouté(s). Vérifiez les noms et le barème.`)}function importText(t){importRows(parseRows(t))}async function importFile(f){if(!f)return;try{if(f.name.toLowerCase().endsWith('.xlsx'))importRows(await readXlsx(f));else importText(await f.text())}catch(e){alert('Import impossible : '+e.message+' ; exportez en CSV UTF-8 depuis Excel/Pronote.')}}
+async function readXlsx(f,sheetNo=1){let buf=await f.arrayBuffer(),d=new DataView(buf),u=new Uint8Array(buf),end=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(d.getUint32(i,true)===0x06054b50){end=i;break}if(end<0)throw Error('XLSX invalide');let p=d.getUint32(end+16,true),n=d.getUint16(end+10,true),entries={};for(let i=0;i<n;i++){if(d.getUint32(p,true)!==0x02014b50)throw Error('Archive invalide');let method=d.getUint16(p+10,true),size=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),ex=d.getUint16(p+30,true),cm=d.getUint16(p+32,true),off=d.getUint32(p+42,true),name=new TextDecoder().decode(u.slice(p+46,p+46+nl)),start=off+30+d.getUint16(off+26,true)+d.getUint16(off+28,true);entries[name]={method,bytes:u.slice(start,start+size)};p+=46+nl+ex+cm}async function get(name){let e=entries[name];if(!e)return '';if(e.method===0)return new TextDecoder().decode(e.bytes);if(e.method!==8)throw Error('Compression non prise en charge');return await new Response(new Blob([e.bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}let xml=s=>new DOMParser().parseFromString(s,'application/xml'),ss=xml(await get('xl/sharedStrings.xml')),strings=[...ss.getElementsByTagName('si')].map(el=>[...el.getElementsByTagName('t')].map(t=>t.textContent).join('')),sheet=xml(await get('xl/worksheets/sheet'+sheetNo+'.xml'));if(!sheet.getElementsByTagName('row').length)throw Error('Première feuille vide ou non standard');return [...sheet.getElementsByTagName('row')].map(r=>{let a=[];for(let c of r.getElementsByTagName('c')){let letters=(c.getAttribute('r')||'A').match(/^[A-Z]+/)[0],idx=[...letters].reduce((s,l)=>s*26+l.charCodeAt(0)-64,0)-1,v=c.getElementsByTagName('v')[0]?.textContent||'',t=c.getAttribute('t');a[idx]=t==='s'?strings[+v]||'':t==='inlineStr'?[...c.getElementsByTagName('t')].map(t=>t.textContent).join(''):v}return Array.from(a,v=>v||'')})}
+const statuses=['Non saisi','Présent','Absent','Retard','Dispensé','Inaptitude partielle'];function activeDisp(s){let d=s.disp||{};return d.type&&d.type!=='Aucune'&&(!d.start||d.start<=db.date)&&(!d.end||d.end>=db.date)}function attendanceView(){let log=db.logs[attKey()]||{},counts=statuses.map(t=>[t,cls().students.filter(s=>(log[s.id]?.status||'Non saisi')===t).length]);return `<div class="card"><div class="row"><label>Date d’appel</label><input type="date" value="${esc(db.date)}" onchange="if(this.value){db.date=this.value;save();render()}"><button onclick="allPresent()">Tous présents (non saisis)</button><button class="secondary" onclick="exportAttendance()">Exporter CSV</button><button class="secondary" onclick="print()">Imprimer</button></div><p>${counts.map(([s,n])=>`${s} : <b>${n}</b>`).join(' · ')}</p><div class="scroll"><table><tr><th>Élève</th><th>Statut</th><th>Justificatif / remarque administrative</th></tr>${cls().students.map(s=>`<tr><td>${esc(s.name)}${activeDisp(s)?'<br><span class="tag">Inaptitude déclarée</span>':''}</td><td><select onchange="setAttendance('${s.id}','status',this.value);render()">${statuses.map(t=>`<option ${t===(log[s.id]?.status||'Non saisi')?'selected':''}>${t}</option>`).join('')}</select></td><td><input placeholder="Reçu / à fournir" value="${esc(log[s.id]?.note)}" onchange="setAttendance('${s.id}','note',this.value)"></td></tr>`).join('')}</table></div></div>`}function setAttendance(id,k,v){db.logs[attKey()]??={};db.logs[attKey()][id]??={status:'Non saisi',note:''};db.logs[attKey()][id][k]=v;save()}function allPresent(){for(let s of cls().students)if(!db.logs[attKey()]?.[s.id]?.status||db.logs[attKey()][s.id].status==='Non saisi')setAttendance(s.id,'status',activeDisp(s)?(s.disp.type==='Totale'?'Dispensé':'Inaptitude partielle'):'Présent');render()}function exportAttendance(){let l=db.logs[attKey()]||{};download('appel_'+db.date+'.csv',csv([['Classe','Date','Nom','Statut','Justificatif'],...cls().students.map(s=>[cls().name,db.date,s.name,l[s.id]?.status||'Non saisi',l[s.id]?.note||''])]),'text/csv')}
+function exemptView(){return `<div class="card"><h3>Suivi des inaptitudes / dispenses</h3><p>Les adaptations et la participation hors de l’eau sont décidées par l’enseignant conformément aux consignes médicales et de sécurité. Aucun diagnostic ni scan de certificat dans l’application.</p><div class="scroll"><table><tr><th>Élève</th><th>Inaptitude</th><th>Début</th><th>Fin</th><th>Justificatif</th><th>Date de réception / référence</th></tr>${cls().students.map(s=>{let d=s.disp||{};return `<tr><td>${esc(s.name)}</td><td><select onchange="setDisp('${s.id}','type',this.value)">${['Aucune','Partielle','Totale'].map(t=>`<option ${t===(d.type||'Aucune')?'selected':''}>${t}</option>`).join('')}</select></td><td><input type="date" value="${esc(d.start)}" onchange="setDisp('${s.id}','start',this.value)"></td><td><input type="date" value="${esc(d.end)}" onchange="setDisp('${s.id}','end',this.value)"></td><td><select onchange="setDisp('${s.id}','proof',this.value)">${['Non renseigné','À fournir','Reçu','Vérifié'].map(t=>`<option ${t===(d.proof||'Non renseigné')?'selected':''}>${t}</option>`).join('')}</select></td><td><input type="date" value="${esc(d.received)}" onchange="setDisp('${s.id}','received',this.value)"><input placeholder="Réf. administrative" value="${esc(d.ref)}" onchange="setDisp('${s.id}','ref',this.value)"></td></tr>`}).join('')}</table></div><button class="secondary" onclick="exportDisp()">Exporter CSV</button> <button class="secondary" onclick="print()">Imprimer</button></div>`}function setDisp(id,k,v){let s=cls().students.find(s=>s.id===id);s.disp??={};s.disp[k]=v;save()}function exportDisp(){download('dispenses.csv',csv([['Nom','Type','Début','Fin','Justificatif','Réception','Référence'],...cls().students.map(s=>[s.name,...['type','start','end','proof','received','ref'].map(k=>s.disp?.[k]||'')])]),'text/csv')}
+function studentSelect(){return `<label>Élève</label><select onchange="studentId=this.value;render()"><option value="">Choisir</option>${cls().students.map(s=>`<option value="${s.id}" ${studentId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`}function checkNages(m){let a=[m.sw0,m.sw1],b=[m.sw2,m.sw3],bad=a.every(Boolean)&&b.every(Boolean)&&(a[0]===a[1]||b[0]===b[1]||b.every(n=>a.includes(n))),raceN=m.race==='N1'?a:m.race==='N2'?b:m.race==='N3'?[m.sw4]:[];return (bad?'<p class="warn">N1 et N2 doivent comporter deux nages distinctes ; au moins une nage change entre N1 et N2.</p>':'')+(raceN.length&&raceN.every(Boolean)&&!raceN.includes('Crawl')?'<p class="warn">La course observée doit comporter du crawl.</p>':'')}// SwimLab V5 : module CCF, données compatibles avec V2.
+const markKeys=['sex','n1','n2','n3','arms','choice','a2','a3','sw0','sw1','sw2','sw3','sw4','race','locked','validated'];
+function getMark(s){return {sex:s.sex||'',choice:'0',...db.marks[key(s)]}}
+function valTime(v){let n=parseTime(v);return Number.isFinite(n)&&n>0?n:null}
+function validProtocol(m){return ['sw0','sw1','sw2','sw3','sw4','race'].every(k=>m[k])&&!checkNages(m)}
+function markStatus(s,m){if(m.validated&&compute(m).total!==null&&validProtocol(m)&&m.locked)return 'Validé';if(activeDisp(s)&&s.disp.type==='Totale')return 'Inaptitude totale';if(m.pupilPending)return 'Saisie élève · à vérifier';if([m.n1,m.n2,m.n3,m.arms,m.a2,m.a3].some(v=>String(v??'').trim()))return compute(m).total===null?'En cours':'À vérifier';return 'À saisir'}
+function setMarkValue(id,k,v){let s=cls()?.students.find(x=>x.id===id);if(!s)return false;let m=getMark(s);if(k==='choice'&&m.locked&&String(v)!==String(m.choice)){alert('Choix fixé. Déverrouillez dans la fiche individuelle.');return false}if(['n1','n2','n3'].includes(k)&&String(v).trim()&&valTime(v)===null){alert('Temps invalide : saisir des secondes ou min:ss.');return false}if(k==='arms'&&String(v).trim()&&(!Number.isInteger(+v)||+v<1)){alert('Le nombre de coups doit être un entier positif.');return false}if(['a2','a3'].includes(k)&&String(v).trim()&&(!Number.isFinite(+v)||+v<0||+v>compute(m).c[k==='a2'?0:1])){alert('Note hors du maximum choisi.');return false}if(k==='validated'){if(v&&(!validProtocol(m)||!m.locked||compute(m).total===null)){alert('Complétez le barème, les trois temps, le crawl observé, les nages et les AFL. Fixez le choix avant validation.');return false}}else if(m[k]!==v)m.validated=false;m[k]=v;if(k==='validated'&&v)m.pupilPending=false;db.marks[key(s)]=m;save();return true}
+function displayN(n){return n==null?'—':fmt(n)}
+function perfInterval(m){let r=compute(m);if(r.mean===null||r.perf===null)return 'Saisir les 3 temps et le barème';let a=m.sex==='G'?G:F,i=Math.round(r.perf*4);return i===24?'Palier maximal · 6/6':`Palier ${fmt(r.perf)}/6 · prochain : ≤ ${fmt(a[i+1])} s (${fmt(Math.max(0,r.mean-a[i+1]))} s à gagner en moyenne)`}
+function markOptions(values,v,empty='Choisir'){return `<option value="">${empty}</option>`+values.map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(x)}</option>`).join('')}
+function raceEntry(s,m){return `<div class="card noprint"><div class="row between"><div><span class="tag">Fiche individuelle · CCF</span><h2 style="margin-top:8px">${esc(s.name)}</h2></div><div class="row"><button class="secondary" onclick="stepAthlete(-1)">← Précédent</button><button onclick="stepAthlete(1)">Suivant →</button></div></div>${activeDisp(s)?'<p class="warn">Inaptitude active : vérifier les adaptations autorisées avant toute mise à l’eau.</p>':''}<div class="grid"><div><label>Barème filles / garçons</label><select onchange="detailChange('sex',this.value)">${markOptions(['F','G'],m.sex,'À confirmer')}</select></div><div><label>Choix AFL2 / AFL3</label><select ${m.locked?'disabled':''} onchange="detailChange('choice',this.value)">${choices.map((c,i)=>`<option value="${i}" ${+m.choice===i?'selected':''}>${c[0]} / ${c[1]}</option>`).join('')}</select><label><input type="checkbox" ${m.locked?'checked':''} onchange="detailChange('locked',this.checked)"> Choix fixé (cours 2)</label></div></div><div class="grid racegrid">${[1,2,3].map(i=>`<div class="card racecard"><span class="tag">COURSE ${i} · 50 m</span><h3>${i===3?'Nage libre':'Deux nages'}</h3>${(i===1?[0,1]:i===2?[2,3]:[4]).map((j,k)=>`<label>${i===3?'Nage choisie':'25 m · nage '+(k+1)}</label><select onchange="detailChange('sw${j}',this.value)">${markOptions(nages,m['sw'+j])}</select>`).join('')}<label>Temps (s ou min:ss)</label><input class="raceinput" value="${esc(m['n'+i])}" placeholder="Ex. 48,35" inputmode="decimal" onchange="detailChange('n${i}',this.value)"><button style="width:100%;margin-top:8px" onclick="openRace('${s.id}',${i})">⏱ Chronométrer N${i}</button></div>`).join('')}</div><div class="grid"><div><label>Course observée sur 25 m crawl</label><select onchange="detailChange('race',this.value)">${markOptions(['N1','N2','N3'],m.race)}</select><label>Coups de bras (1 cycle = 2 coups)</label><input type="number" min="1" step="1" value="${esc(m.arms)}" onchange="detailChange('arms',this.value)"><button class="secondary" onclick="openRace('${s.id}',${Number((m.race||'N1').slice(1))||1})">Compteur</button></div><div><label>AFL2 / ${compute(m).c[0]}</label><input type="number" min="0" max="${compute(m).c[0]}" step="0.25" value="${esc(m.a2)}" onchange="detailChange('a2',this.value)"><label>AFL3 / ${compute(m).c[1]}</label><input type="number" min="0" max="${compute(m).c[1]}" step="0.25" value="${esc(m.a3)}" onchange="detailChange('a3',this.value)"></div></div>${result(m)}<p class="notice">${esc(perfInterval(m))}</p>${checkNages(m)}<label><input type="checkbox" ${m.validated?'checked':''} onchange="detailChange('validated',this.checked)"> Résultat vérifié par l’enseignant</label><p class="muted">Enregistrement automatique sur cet appareil.</p></div>`}
+function detailChange(k,v){if(student())setMarkValue(studentId,k,v);render()}
+function stepAthlete(dir){let list=cls()?.students||[],i=list.findIndex(s=>s.id===studentId);if(list.length){studentId=list[(i+dir+list.length)%list.length].id;render()}}
+function openAthlete(id){studentId=id;sub='marks';render();window.scrollTo(0,0)}
+function marksView(){let list=cls().students;if(!list.some(s=>s.id===studentId))studentId=list[0]?.id||'';let s=student();return `<div class="card noprint"><div class="row between"><h3>Évaluation individuelle</h3><button class="secondary" onclick="sub='results';render()">Tableau général →</button></div>${studentSelect()}<p class="muted">3 × 50 m · récupération de 10 min · 25 m crawl observé sur la course annoncée.</p></div>${s?raceEntry(s,getMark(s)):'<div class="card">Importez d’abord la liste des élèves.</div>'}`}
+let raceNo=1,raceRun=null,raceElapsed=0,raceTick=null,raceArms=0,raceArmOwner='',raceMessage='',restEnd=0;
+function openRace(id,n){if(raceRun){alert('Arrêtez le chronomètre en cours avant de changer de course.');return}studentId=id;raceNo=n;raceElapsed=0;raceArms=0;raceArmOwner='';raceMessage='';sub='chrono';render();window.scrollTo(0,0)}
+function chooseRace(id,n){if(raceRun)return;if(id!==studentId||n!==raceNo){raceArms=0;raceArmOwner='';raceElapsed=0;raceMessage=''}studentId=id;raceNo=n;render()}
+function raceClockView(){let list=cls().students;if(!list.some(s=>s.id===studentId))studentId=list[0]?.id||'';let s=student(),m=s?getMark(s):{},running=!!raceRun,owner=s?key(s)+':'+raceNo:'';if(!running&&raceArmOwner!==owner){raceArms=0;raceArmOwner=owner;raceElapsed=0}return `<div class="card noprint"><div class="row between"><h3>Chronomètre CCF · saisie directe</h3><button class="secondary" ${running?'disabled':''} onclick="sub='results';render()">Tableau général →</button></div>${!s?'<p>Importez une liste d’élèves.</p>':`<label>Élève à chronométrer</label><select ${running?'disabled':''} onchange="chooseRace(this.value,raceNo)">${list.map(x=>`<option value="${x.id}" ${x.id===studentId?'selected':''}>${esc(x.name)}</option>`).join('')}</select><div class="row racepick">${[1,2,3].map(i=>`<button ${running?'disabled':''} class="${raceNo===i?'':'secondary'}" onclick="chooseRace(studentId,${i})">N${i} · 50 m ${m['n'+i]?'✓':''}</button>`).join('')}</div><p>${esc(s.name)} · N${raceNo} · ${esc((raceNo===1?[m.sw0,m.sw1]:raceNo===2?[m.sw2,m.sw3]:[m.sw4]).filter(Boolean).join(' / ')||'Nages à renseigner dans la fiche')}</p>${activeDisp(s)?'<p class="warn">Inaptitude active : vérifier l’autorisation et les adaptations.</p>':''}<div class="grid"><div class="card raceclock"><h3>Chronomètre</h3><div id="ccfClock" class="timer">00:00.00</div><div class="row"><button class="startbig" ${running?'disabled':''} onclick="ccfStart()">▶ Départ</button><button class="danger startbig" ${!running?'disabled':''} onclick="ccfStop()">■ Stop + enregistrer</button><button class="secondary" ${running?'disabled':''} onclick="ccfReset()">Remise à zéro</button></div><p>Temps enregistré N${raceNo} : <b>${esc(m['n'+raceNo]||'—')}</b></p><p id="ccfMsg" class="muted">${esc(raceMessage)}</p></div><div class="card raceclock"><h3>Coups de bras · 25 m crawl</h3><p>Course annoncée : <b>${esc(m.race||'Non choisie')}</b></p><div id="ccfArms" class="timer">${raceArms}</div><div class="row"><button class="startbig" onclick="ccfCount(1)">+ 1 coup</button><button class="secondary" onclick="ccfCount(-1)">− 1</button><button class="secondary" onclick="ccfCount(0)">Reset</button></div><button style="margin-top:8px" onclick="ccfSaveArms()">Enregistrer les coups</button><p class="muted">Comptez uniquement les coups du 25 m crawl de la course annoncée. Valeur enregistrée : ${esc(m.arms||'—')}.</p></div></div><div class="notice"><b>Récupération entre les 50 m : 10 min</b> <span id="ccfRest">—</span><p class="muted">Repère de récupération du dernier arrêt ; le départ suivant reste contrôlé par l’enseignant.</p></div><div class="row"><button class="secondary" ${running?'disabled':''} onclick="openAthlete(studentId)">Fiche complète</button><button class="secondary" ${running?'disabled':''} onclick="stepChrono()">Élève suivant →</button></div>`}</div>`}
+function stepChrono(){let list=cls()?.students||[],i=list.findIndex(x=>x.id===studentId);if(list.length)chooseRace(list[(i+1)%list.length].id,raceNo)}
+function ccfUpdate(){let ms=raceRun?performance.now()-raceRun.start:raceElapsed;let cs=Math.floor(ms/10);if($('ccfClock'))$('ccfClock').textContent=`${String(Math.floor(cs/6000)).padStart(2,'0')}:${String(Math.floor(cs/100)%60).padStart(2,'0')}.${String(cs%100).padStart(2,'0')}`;if($('ccfRest')){let t=Math.max(0,Math.ceil((restEnd-Date.now())/1000));$('ccfRest').textContent=restEnd?(t?`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`:'Terminée'):'—'}}
+function ccfStart(){let s=student();if(raceRun||!s)return;let m=getMark(s);if(m['n'+raceNo]&&!confirm('Remplacer le temps déjà enregistré pour cette course ?'))return;raceElapsed=0;raceMessage='Chronométrage en cours';raceRun={start:performance.now(),classId:db.current,id:s.id,n:raceNo};clearInterval(raceTick);raceTick=setInterval(ccfUpdate,40);render()}
+function ccfStop(){if(!raceRun)return;let target=raceRun;raceElapsed=Math.max(10,performance.now()-target.start);raceRun=null;let c=db.classes.find(x=>x.id===target.classId),s=c?.students.find(x=>x.id===target.id);if(s){let k=c.id+':'+s.id,m={sex:s.sex||'',choice:'0',...db.marks[k]};m['n'+target.n]=(raceElapsed/1000).toFixed(2);m.validated=false;db.marks[k]=m;save();raceMessage=`${s.name} · N${target.n} : ${m['n'+target.n]} s enregistré`;}else raceMessage='Élève introuvable : temps non enregistré.';restEnd=Date.now()+600000;render()}
+function ccfReset(){if(raceRun)return;raceElapsed=0;raceMessage='';ccfUpdate();if($('ccfMsg'))$('ccfMsg').textContent=''}
+function ccfCount(delta){raceArms=delta===0?0:Math.max(0,raceArms+delta);if($('ccfArms'))$('ccfArms').textContent=raceArms}
+function ccfSaveArms(){let s=student();if(!s||raceArms<1){alert('Comptez au moins un coup.');return}let m=getMark(s);if(m.race!=='N'+raceNo){alert('Cette course doit être annoncée comme course observée dans la fiche individuelle avant le comptage.');return}let ns=raceNo===1?[m.sw0,m.sw1]:raceNo===2?[m.sw2,m.sw3]:[m.sw4];if(!ns.includes('Crawl')){alert('La course observée doit comporter du crawl.');return}if(m.arms&&!confirm('Remplacer le comptage enregistré ?'))return;setMarkValue(s.id,'arms',String(raceArms));raceMessage='Coups de bras enregistrés';render()}
+function tableEdit(s,m,k){return `<input aria-label="${esc(s.name+' '+k)}" class="tableinput" value="${esc(m[k])}" inputmode="decimal" placeholder="—" onchange="gridChange('${s.id}','${k}',this.value)">`}
+function gridChange(id,k,v){setMarkValue(id,k,v);let s=cls().students.find(x=>x.id===id);if(s){let tr=$('row_'+id);if(tr)tr.innerHTML=resultsCells(s);updateResultStats()}}
+function resultsCells(s){let m=getMark(s),r=compute(m),status=markStatus(s,m);return `<td class="namecol"><button class="linklike noprint" onclick="openAthlete('${s.id}')">${esc(s.name)}</button><span class="printonly">${esc(s.name)}</span></td><td><select aria-label="Barème" onchange="gridChange('${s.id}','sex',this.value)">${markOptions(['F','G'],m.sex,'?')}</select></td>${[1,2,3].map(i=>`<td>${tableEdit(s,m,'n'+i)}<small class="strokeLabel">${esc((i===1?[m.sw0,m.sw1]:i===2?[m.sw2,m.sw3]:[m.sw4]).filter(Boolean).join('/'))}</small><button class="tiny noprint" onclick="openRace('${s.id}',${i})">⏱</button></td>`).join('')}<td>${tableEdit(s,m,'arms')}<small>${esc(m.race||'')}</small></td><td class="num">${displayN(r.mean)}</td><td class="num">${displayN(r.perf)}</td><td class="num">${displayN(r.tech)}</td><td class="num totalcell">${displayN(r.afl1)}</td><td><select ${m.locked?'disabled':''} onchange="gridChange('${s.id}','choice',this.value)">${choices.map((c,i)=>`<option value="${i}" ${+m.choice===i?'selected':''}>${c.join('/')}</option>`).join('')}</select><small>${m.locked?'Fixé':''}</small></td><td>${tableEdit(s,m,'a2')}</td><td>${tableEdit(s,m,'a3')}</td><td class="num totalcell">${displayN(r.total)}</td><td>${esc(status)}</td>`}
+function updateResultStats(){let list=cls()?.students||[];if($('resultStats'))$('resultStats').textContent=`${list.length} élèves · ${list.filter(s=>compute(getMark(s)).afl1!==null).length} AFL1 calculés · ${list.filter(s=>markStatus(s,getMark(s))==='Validé').length} validés`}
+function resultsView(){return `<div class="card"><div class="row between"><div><span class="tag">CCF · Natation vitesse</span><h2>Tableau général — ${esc(cls().name)}</h2><p id="resultStats" class="muted"></p></div><div class="row noprint"><button onclick="exportMarksXlsx()">⬇ Excel .xlsx</button><button class="secondary" onclick="exportMarks()">CSV</button><button class="secondary" onclick="printResults()">Imprimer</button></div></div><p class="muted noprint">Saisie rapide : cliquez sur un nom pour ouvrir la fiche et les choix de nage, ou sur ⏱ pour chronométrer. Les notes se recalculent et sont sauvegardées après chaque modification.</p><div class="scroll"><table class="resulttable"><thead><tr>${['Élève','F/G','N1 (s)','N2 (s)','N3 (s)','Bras /25 m','Moy. (s)','Perf. /6','Tech. /6','AFL1 /12','Choix 2/3','AFL2','AFL3','Total /20','Statut'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${cls().students.map(s=>`<tr id="row_${s.id}">${resultsCells(s)}</tr>`).join('')}</tbody></table></div></div>`}
+function resultRows(){let header=['Classe','Élève','Barème','N1 (s)','N1 nage 1','N1 nage 2','N2 (s)','N2 nage 1','N2 nage 2','N3 (s)','N3 nage libre','Course observée','Coups de bras /25 m','Moyenne (s)','Performance /6','Technique /6','AFL1 /12','Choix AFL2/AFL3','Choix fixé','AFL2 / max','AFL2 note','AFL3 / max','AFL3 note','Total /20','Statut'];return [header,...cls().students.map(s=>{let m=getMark(s),r=compute(m);return [cls().name,s.name,m.sex||'',valTime(m.n1),m.sw0,m.sw1,valTime(m.n2),m.sw2,m.sw3,valTime(m.n3),m.sw4,m.race,Number.isInteger(+m.arms)&&+m.arms>0?+m.arms:null,r.mean,r.perf,r.tech,r.afl1,r.c.join('/'),m.locked?'Oui':'Non',r.c[0],m.a2==null||String(m.a2).trim()===''?null:Number(m.a2),r.c[1],m.a3==null||String(m.a3).trim()===''?null:Number(m.a3),r.total,markStatus(s,m)]})]}
+function exportMarks(){let rows=resultRows().map(r=>r.map(v=>typeof v==='number'?fmt(v):typeof v==='string'&&/^[=+\-@\t\r]/.test(v)?"'"+v:v));download('SwimLab_notes_'+cls().name+'.csv',csv(rows),'text/csv')}
+function printResults(){document.body.classList.add('printresults');window.print();document.body.classList.remove('printresults')}
+// OOXML natif : archive ZIP non compressée, entièrement hors connexion.
+const xmlEsc=v=>String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function zipStore(files){let enc=new TextEncoder(),chunks=[],central=[],offset=0,clen=0;const crcTable=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});function crc(b){let c=0xffffffff;for(let x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}function hdr(n){let a=new Uint8Array(n),d=new DataView(a.buffer);return [a,(p,v)=>d.setUint16(p,v,true),(p,v)=>d.setUint32(p,v,true)]}for(let [name,str] of Object.entries(files)){let n=enc.encode(name),b=enc.encode(str),c=crc(b),[h,w,l]=hdr(30);l(0,0x04034b50);w(4,20);w(6,0x800);w(12,33);l(14,c);l(18,b.length);l(22,b.length);w(26,n.length);chunks.push(h,n,b);let [z,zw,zl]=hdr(46);zl(0,0x02014b50);zw(4,20);zw(6,20);zw(8,0x800);zw(14,33);zl(16,c);zl(20,b.length);zl(24,b.length);zw(28,n.length);zl(42,offset);central.push(z,n);offset+=h.length+n.length+b.length;clen+=z.length+n.length}let [e,w,l]=hdr(22);l(0,0x06054b50);w(8,Object.keys(files).length);w(10,Object.keys(files).length);l(12,clen);l(16,offset);return new Blob([...chunks,...central,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsxBlob(rows,extra=null){let ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships',x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',col=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};function worksheet(rows){let last=col(rows[0].length-1)+rows.length;let ws=x+`<worksheet xmlns="${ns}"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"><pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>${rows[0].map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${i===1?29:Math.max(12,Math.min(25,h.length+3))}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,j)=>`<row r="${j+1}">${r.map((v,i)=>{let ref=col(i)+(j+1);return v==null||v===''?'':typeof v==='number'&&Number.isFinite(v)?`<c r="${ref}" s="2"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr" s="${j===0?1:0}"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${last}"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;return ws}let ws=worksheet(rows);let files={'[Content_Types].xml':x+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>','_rels/.rels':x+`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':x+`<workbook xmlns="${ns}" xmlns:r="${rel}"><sheets><sheet name="Résultats CCF" sheetId="1" r:id="rId1"/></sheets></workbook>`,'xl/_rels/workbook.xml.rels':x+`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,'xl/worksheets/sheet1.xml':ws,'xl/styles.xml':x+`<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF092E48"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`};if(extra){files['[Content_Types].xml']=files['[Content_Types].xml'].replace('</Types>','<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');files['xl/workbook.xml']=files['xl/workbook.xml'].replace('</sheets>','<sheet name="Sauvegarde complète" sheetId="2" r:id="rId3"/></sheets>');files['xl/_rels/workbook.xml.rels']=files['xl/_rels/workbook.xml.rels'].replace('</Relationships>',`<Relationship Id="rId3" Type="${rel}/worksheet" Target="worksheets/sheet2.xml"/></Relationships>`);files['xl/worksheets/sheet2.xml']=worksheet(extra)}return zipStore(files)}
+function exportMarksXlsx(){let a=document.createElement('a'),u=URL.createObjectURL(xlsxBlob(resultRows()));a.href=u;a.download='SwimLab_CCF_'+cls().name.replace(/[^\p{L}\p{N}_-]/gu,'_')+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+
+function journalView(){let s=student();return `<div class="card"><h3>Suivi du carnet et des rôles</h3>${studentSelect()}${s?`<label>Leçon</label><select id="jl" onchange="showJournal()">${lessons.map((l,i)=>`<option value="${i+1}">${i+1} · ${l[0]}</option>`).join('')}</select><button class="secondary" onclick="showJournal()">Afficher la fiche</button><div id="jdetail"></div><p><button class="secondary" onclick="exportJournal()">Exporter le carnet classe</button></p>`:''}</div>`}function showJournal(){let i=$('jl').value,j=db.journals[key(student())]?.[i]||{};$('jdetail').innerHTML=`<div class="grid"><div><label>Temps repère (s)</label><input id="jtime" value="${esc(j.time)}"></div><div><label>Coups de bras</label><input id="jarms" type="number" min="1" value="${esc(j.arms)}"></div><div><label>Degré AFL2</label><select id="jafl2">${['','1','2','3','4'].map(v=>`<option value="${v}" ${v===(j.afl2||'')?'selected':''}>${v||'Non évalué'}</option>`).join('')}</select></div><div><label>Degré AFL3</label><select id="jafl3">${['','1','2','3','4'].map(v=>`<option value="${v}" ${v===(j.afl3||'')?'selected':''}>${v||'Non évalué'}</option>`).join('')}</select></div></div><label>Fonctions assumées</label><div class="row">${['Starter','Chronométreur','Juge de nage','Observateur'].map((v,k)=>`<label><input type="checkbox" id="role${k}" ${(j.roles||[]).includes(v)?'checked':''}> ${v}</label>`).join('')}</div><label>Bilan / objectif / adaptations autorisées (sans motif médical)</label><textarea id="jnote">${esc(j.note)}</textarea><button onclick="saveJournal()">Enregistrer</button><p id="jstatus"></p>`}function saveJournal(){let k=key(student()),i=$('jl').value;db.journals[k]??={};db.journals[k][i]={time:$('jtime').value,arms:$('jarms').value,afl2:$('jafl2').value,afl3:$('jafl3').value,roles:['Starter','Chronométreur','Juge de nage','Observateur'].filter((_,k)=>$('role'+k).checked),note:$('jnote').value};save();$('jstatus').textContent='Enregistré ✓'}function exportJournal(){download('carnets.csv',csv([['Élève','Leçon','Temps','Coups','Degré AFL2','Degré AFL3','Rôles','Bilan'],...cls().students.flatMap(s=>Object.entries(db.journals[key(s)]||{}).map(([i,j])=>[s.name,i,j.time,j.arms,j.afl2,j.afl3,j.roles?.join(', '),j.note]))]),'text/csv')}
+// Excel backup: native values and typed paths, no JSON payload in the workbook.
+function backupRows(data){let rows=[['SWIMLAB_BACKUP_V4','Chemin de la donnée','Type','Valeur']];function visit(v,p){let kind=v===null?'null':Array.isArray(v)?'array':typeof v;let path=p.map(encodeURIComponent).join('/');if(kind==='object'||kind==='array'){rows.push([p[0]||'Racine',path,kind,'']);for(const [k,val] of Object.entries(v))visit(val,[...p,k])}else if(['null','string','number','boolean'].includes(kind)){let str=v===null?'':String(v);if(str.length>30000)throw Error('Une valeur dépasse la capacité Excel.');rows.push([p[0]||'Racine',path,kind,str])}}visit(data,[]);return rows}
+function decodeBackup(rows){if(rows[0]?.[0]!=='SWIMLAB_BACKUP_V4')throw Error('Ce classeur ne contient pas une sauvegarde SwimLab complète.');let d;for(const r of rows.slice(1)){let [section,path,kind,value]=r;let p=path?path.split('/').map(decodeURIComponent):[];if(p.some(k=>['__proto__','constructor','prototype'].includes(k)))throw Error('Chemin non autorisé');let v;if(kind==='object')v={};else if(kind==='array')v=[];else if(kind==='null')v=null;else if(kind==='string')v=String(value??'');else if(kind==='number'){v=Number(value);if(!Number.isFinite(v))throw Error('Nombre invalide')}else if(kind==='boolean'){if(!['true','false'].includes(value))throw Error('Booléen invalide');v=value==='true'}else throw Error('Type de donnée inconnu');if(!p.length){if(d!==undefined||kind!=='object')throw Error('Racine invalide');d=v;continue}let parent=d;for(let k of p.slice(0,-1)){if(!parent||typeof parent!=='object'||!Object.hasOwn(parent,k))throw Error('Chemin incomplet');parent=parent[k]}let k=p.at(-1);if(!parent||typeof parent!=='object'||Object.hasOwn(parent,k))throw Error('Chemin dupliqué ou invalide');if(Array.isArray(parent)&&(!/^\d+$/.test(k)||+k>1000000))throw Error('Index invalide');parent[k]=v}return d}
+function allResultRows(){let current=db.current,all=[];try{for(const c of db.classes){db.current=c.id;let r=resultRows();if(!all.length)all.push(r[0]);all.push(...r.slice(1))}return all.length?all:[['Classe','Élève','Aucune classe enregistrée']]}finally{db.current=current}}
+function backup(){if(raceRun){alert('Arrêtez le chronomètre CCF avant la sauvegarde.');return}try{let a=document.createElement('a'),u=URL.createObjectURL(xlsxBlob(allResultRows(),backupRows(db)));a.href=u;a.download='SwimLab_sauvegarde_complete_'+today()+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch(e){alert('Sauvegarde impossible : '+e.message)}}
+async function restore(f){if(!f)return;if(raceRun){alert('Arrêtez le chronomètre CCF.');return;}try{let d=f.name.toLowerCase().endsWith('.xlsx')?decodeBackup(await readXlsx(f,2)):JSON.parse(await f.text());if(!Array.isArray(d?.classes)||!d.classes.every(c=>typeof c.id==='string'&&/^[\w-]+$/.test(c.id)&&Array.isArray(c.students)&&c.students.every(s=>typeof s.id==='string'&&/^[\w-]+$/.test(s.id))))throw Error('Format incompatible');if(!confirm('Remplacer les données de cet appareil par cette sauvegarde complète ?'))return;db={...structuredClone(defaults),...d};studentId='';save();render()}catch(e){alert('Sauvegarde invalide : '+e.message+' — utilisez le bouton Sauvegarder toutes les classes (.xlsx), et non l’export des résultats.')}}
+
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});const plannedURL='https://pierrelotieps.github.io/swimlab/';
+function sharePanel(){return `<div class="card noprint"><div class="qrpanel"><canvas id="qr" aria-label="QR code de SwimLab"></canvas><div><span class="tag">📱 Tablette / téléphone</span><h3 style="margin-top:10px">Flashe et installe SwimLab</h3><p>Scanne le QR code, ouvre le site une première fois avec Internet, puis installe-le sur ton écran d’accueil. Une fois le cache prêt, utilise-le en mode avion.</p><p id="qrstatus" class="qrnote muted" role="status"></p><div class="row"><button onclick="installApp()">Installer l’application</button><button class="secondary" onclick="saveQR()">Télécharger le QR</button>${page==='home'?'<button class="secondary" onclick="go(\'install\')">Mode hors connexion</button>':''}</div></div></div></div>`}
+function installView(){return `<h2>Installer / partager</h2>${sharePanel()}<div class="card"><h3>Préparer la tablette hors connexion</h3><ol><li>Scanner le QR code avec l’appareil photo pendant que la tablette est connectée.</li><li>Android : Chrome → menu ⋮ → Installer l’application ou Ajouter à l’écran d’accueil.</li><li>iPad / iPhone : Safari → Partager → Sur l’écran d’accueil.</li><li>Attendre « Hors connexion prêt », puis rouvrir SwimLab en mode avion pour vérifier le fonctionnement.</li></ol><p id="offlineStatus" class="muted"></p><p><strong>Sans Internet dès le départ :</strong> transférer le fichier HTML autonome sur la tablette et l’ouvrir dans un navigateur compatible. Aucun QR code n’est nécessaire dans ce cas. Le stockage local dépend du navigateur.</p></div><div class="card"><h3>Adresse de partage</h3><p>Si le site est publié ailleurs, renseigne son adresse HTTPS réelle. Le QR code ne contient aucune donnée d’élève.</p><input id="qrurl" type="url" placeholder="https://..." style="width:100%"><p><button onclick="makeQR()">Mettre à jour le QR code</button></p></div>`}
+function hostedURL(){return location.protocol==='https:'||location.protocol==='http:'?location.href.split(/[?#]/)[0]:''}
+let qrOverride='';
+function initShareQR(){let url=qrOverride||hostedURL()||plannedURL;if($('qrurl'))$('qrurl').value=url;drawShareQR(url,!hostedURL()&&!qrOverride)}
+async function installApp(){if(location.protocol==='file:'){alert('Ce fichier est déjà utilisable hors connexion. Pour installer via QR code, publier le site en HTTPS puis l’ouvrir sur la tablette.');return}if(installPrompt){await installPrompt.prompt();installPrompt=null}else alert('Android : menu Chrome → Installer / Ajouter à l’écran d’accueil. iPad : Safari → Partager → Sur l’écran d’accueil. Vérifie ensuite en mode avion.')}
+function drawShareQR(url,provisional=false){let c=$('qr');if(!c)return;try{let u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')throw Error();let q=new QRCode(-1,1);q.addData(u.href);q.make();let n=q.getModuleCount(),size=8;c.width=c.height=(n+8)*size;let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='black';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))ctx.fillRect((j+4)*size,(i+4)*size,size,size);c.style.display='block';$('qrstatus').textContent=(provisional?'Adresse prévue, non publiée : QR à activer après hébergement. ':u.protocol==='http:'?'Adresse HTTP : installation hors connexion non garantie. ':'Adresse de partage : ')+u.href}catch(e){$('qrstatus').textContent='Adresse HTTPS invalide ou QR indisponible.';c.style.display='none'}}
+function makeQR(){let url=$('qrurl').value.trim();try{let u=new URL(url);if(u.protocol!=='https:')throw Error();qrOverride=u.href;drawShareQR(qrOverride)}catch(e){$('qrstatus').textContent='Entre une adresse HTTPS valide.'}}
+function saveQR(){let c=$('qr');if(!c||c.style.display==='none')return;let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='SwimLab-QR.png';a.click()}
+// V5: shared-tablet passage, same marks database as teacher.
+let pupilRun=null,pupilTick=null,pupilArms=0,pupilDraft=null,pupilNotice='';
+function queueState(){let c=cls();if(!c)return null;db.queues??={};let q=db.queues[c.id]??={order:[],round:1,skip:{},receipts:{}};q.skip??={};q.receipts??={};let ids=c.students.map(s=>s.id);q.order=[...new Set(q.order.filter(x=>ids.includes(x))),...ids.filter(x=>!q.order.includes(x))];return q}
+function qEligible(s){return !getMark(s).validated&&!(activeDisp(s)&&s.disp.type==='Totale')&&!['Absent','Dispensé'].includes((db.logs[attKey()]||{})[s.id]?.status)}
+function qPending(q,s,n=q.round){return qEligible(s)&&!q.skip[n+':'+s.id]&&valTime(getMark(s)['n'+n])===null}
+function qNext(q){return q?.order.map(id=>cls().students.find(s=>s.id===id)).find(s=>qPending(q,s))}
+function qMove(id,d){let q=queueState(),i=q.order.indexOf(id),j=i+d;if(j<0||j>=q.order.length)return;[q.order[i],q.order[j]]=[q.order[j],q.order[i]];save();render()}
+function qRound(n){let q=queueState();q.round=n;pupilDraft=null;pupilNotice='';save();render()}
+function qSkip(id){let q=queueState(),k=q.round+':'+id;q.skip[k]=!q.skip[k];save();render()}
+function qStatus(q,s){if(!qEligible(s))return 'Hors passage';if(valTime(getMark(s)['n'+q.round])!==null)return 'Enregistré';if(q.skip[q.round+':'+s.id])return 'Reporté';return 'À passer'}
+function queueView(){let q=queueState(),s=qNext(q);return `<div class="card"><span class="tag">TABLETTE PARTAGÉE · V5</span><h2>Ordre de passage</h2><p>La liste importée fixe l’ordre initial. Déplacez les élèves, choisissez une série et lancez le mode élève. Les mesures arrivent directement dans le tableau général, à vérifier par le professeur.</p><div class="row">${[1,2,3].map(n=>`<button class="${q.round===n?'':'secondary'}" onclick="qRound(${n})">Série N${n} · 50 m</button>`).join('')}</div><p class="notice">${s?'Prochain : '+esc(s.name):'Aucun passage restant pour cette série.'}</p><div class="row"><button onclick="launchPupil()">▶ Ouvrir la tablette élève</button><button class="secondary" onclick="sub='results';render()">Voir les résultats →</button></div><div class="scroll"><table><thead><tr><th>Ordre</th><th>Élève</th><th>N1</th><th>N2</th><th>N3</th><th>Passage N${q.round}</th><th>Modifier</th></tr></thead><tbody>${q.order.map((id,i)=>{let s=cls().students.find(x=>x.id===id),m=getMark(s);return `<tr><td>${i+1}</td><td>${esc(s.name)}</td>${[1,2,3].map(n=>`<td>${displayN(valTime(m['n'+n]))}</td>`).join('')}<td>${qStatus(q,s)}</td><td><button class="secondary" ${i===0?'disabled':''} onclick="qMove('${id}',-1)">↑</button> <button class="secondary" ${i===q.order.length-1?'disabled':''} onclick="qMove('${id}',1)">↓</button> <button class="secondary" onclick="qSkip('${id}')">${q.skip[q.round+':'+id]?'Réintégrer':'Reporter'}</button></td></tr>`}).join('')}</tbody></table></div><p class="muted">Changer de série relève du professeur. Respecter 10 minutes de récupération individuelle. Les résultats déjà saisis ne sont pas écrasés par les élèves.</p></div>`}
+function launchPupil(){if(!cls())return;teacher=false;page='passage';pupilDraft=null;pupilNotice='';render();window.scrollTo(0,0)}
+function pupilView(){let q=queueState();if(!q)return '<div class="card"><h2>Passage élève</h2><p>Le professeur doit importer et sélectionner une classe.</p></div>';let s=qNext(q),n=q.round;if(!s)return `<div class="card"><h2>Série N${n} terminée</h2><p>${esc(pupilNotice)}</p><p>Les passages disponibles sont enregistrés. Le professeur choisira la série suivante ou réintégrera les élèves reportés.</p></div>`;let m=getMark(s),owner=key(s)+':'+n;if(pupilDraft?.owner!==owner){pupilDraft={owner,...m,time:'',arms:n===Number((m.race||'').slice(1))?m.arms||'':'',clockMs:0};pupilArms=Number(pupilDraft.arms)||0}let d=pupilDraft,indices=n===1?[0,1]:n===2?[2,3]:[4];return `<div class="hero"><span class="tag">${esc(cls().name)} · Série N${n} / 3</span><h2 style="margin-top:12px">${esc(s.name)}</h2><p>Passage ${q.order.indexOf(s.id)+1} / ${q.order.length} · 50 m · ${n===3?'nage libre':'deux nages'}</p></div>${pupilNotice?`<div class="notice">${esc(pupilNotice)}</div>`:''}<div class="card"><h3>1 · Choix des nages</h3><div class="grid">${indices.map((i,j)=>`<div><label>${n===3?'Nage libre':'25 m · nage '+(j+1)}</label><select onchange="pupilDraft.sw${i}=this.value">${markOptions(nages,d['sw'+i])}</select></div>`).join('')}<div><label>Course annoncée pour le comptage crawl</label><select ${n!==1||m.arms||m.race?'disabled':''} onchange="pupilDraft.race=this.value">${markOptions(['N1','N2','N3'],d.race)}</select><small>${n!==1&&!m.race?'Le professeur doit renseigner ce choix.':'Choix annoncé avant la première course.'}</small></div><div><label>Répartition AFL2 / AFL3</label><select ${m.locked?'disabled':''} onchange="pupilDraft.choice=this.value">${choices.map((c,i)=>`<option value="${i}" ${+d.choice===i?'selected':''}>${c.join(' / ')}</option>`).join('')}</select></div></div></div><div class="grid"><div class="card"><h3>2 · Chronométrer</h3><div class="timer" id="pupilClock">${pupilTime(d.clockMs)}</div><div class="row"><button id="pupilStart" onclick="pupilStart()" ${pupilRun?'disabled':''}>▶ Départ</button><button id="pupilStop" class="danger" onclick="pupilStop()" ${!pupilRun?'disabled':''}>■ Stop</button></div><label>Temps mesuré (s ou min:ss)</label><input id="pupilTime" inputmode="decimal" value="${esc(d.time)}" oninput="pupilDraft.time=this.value" placeholder="Ex. 45,32"></div><div class="card"><h3>3 · Coups de bras sur 25 m crawl</h3><div id="pupilCount" class="timer">${pupilArms}</div><div class="row"><button onclick="pupilCount(1)">+ 1 coup</button><button class="secondary" onclick="pupilCount(-1)">− 1</button><button class="secondary" onclick="pupilCount(0)">Reset</button></div><p class="muted">À utiliser uniquement pour la course annoncée. Un cycle = deux coups.</p><label>Ou saisir le nombre mesuré</label><input id="pupilArms" type="number" min="1" step="1" value="${esc(d.arms)}" oninput="pupilDraft.arms=this.value;pupilArms=Number(this.value)||0;$('pupilCount').textContent=pupilArms"></div></div><div class="card"><h3>4 · Enregistrer et transmettre</h3><p>Le résultat sera associé à ${esc(s.name)} et visible dans l’espace professeur. Les notes officielles restent à valider.</p><button style="width:100%;font-size:19px" onclick="pupilSubmit()">✓ Enregistrer et passer au suivant</button></div>`}
+function pupilTime(ms){let cs=Math.floor(ms/10);return `${String(Math.floor(cs/6000)).padStart(2,'0')}:${String(Math.floor(cs/100)%60).padStart(2,'0')}.${String(cs%100).padStart(2,'0')}`}
+function pupilStart(){if(pupilRun!==null||!pupilDraft)return;pupilRun=performance.now();pupilDraft.time='';$('pupilTime').value='';$('pupilStart').disabled=true;$('pupilStop').disabled=false;pupilTick=setInterval(()=>{if($('pupilClock'))$('pupilClock').textContent=pupilTime(performance.now()-pupilRun)},30)}
+function pupilStop(){if(pupilRun===null)return;let ms=Math.max(10,performance.now()-pupilRun);clearInterval(pupilTick);pupilRun=null;pupilDraft.clockMs=ms;pupilDraft.time=(ms/1000).toFixed(2);$('pupilClock').textContent=pupilTime(ms);$('pupilTime').value=pupilDraft.time;$('pupilStart').disabled=false;$('pupilStop').disabled=true}
+function pupilCount(d){pupilArms=d===0?0:Math.max(0,pupilArms+d);pupilDraft.arms=pupilArms?String(pupilArms):'';$('pupilCount').textContent=pupilArms;$('pupilArms').value=pupilDraft.arms}
+function pupilSubmit(){if(pupilRun!==null){alert('Arrêtez le chronomètre avant d’enregistrer.');return}let q=queueState(),s=qNext(q),n=q.round,d=pupilDraft;if(!s||!d||d.owner!==key(s)+':'+n)return;let m=getMark(s),k=key(s),t=valTime(d.time),indices=n===1?[0,1]:n===2?[2,3]:[4];if(t===null){alert('Saisissez un temps valide.');return}if(!indices.every(i=>nages.includes(d['sw'+i]))||(n!==3&&d['sw'+indices[0]]===d['sw'+indices[1]])){alert('Renseignez les nages distinctes de cette course.');return}if(n===1&&!d.race){alert('Annoncez la course du comptage crawl avant la première course.');return}let next={...m};for(let i of indices)next['sw'+i]=d['sw'+i];if(n===1&&!m.race)next.race=d.race;if(!m.locked)next.choice=d.choice;let ns=indices.map(i=>next['sw'+i]);if(checkNages(next)){alert('Vérifiez les choix de nages : au moins une nage différente entre N1/N2, et du crawl pour la course observée.');return}if(next.race==='N'+n){if(!ns.includes('Crawl')||!Number.isInteger(+d.arms)||+d.arms<1){alert('Saisissez les coups de bras du 25 m crawl observé.');return}next.arms=String(+d.arms)}else if(String(d.arms||'').trim()){alert('Le comptage est réservé à la course annoncée. Remettez le compteur à zéro.');return}next['n'+n]=t.toFixed(2);next.validated=false;next.pupilPending=true;db.marks[k]=next;q.receipts[n+':'+s.id]={time:next['n'+n],at:new Date().toISOString()};save();pupilNotice=s.name+' · N'+n+' : '+fmt(t)+' s enregistré'+(!storeOK?' (stockage indisponible : prévenir le professeur)':'');pupilDraft=null;render();window.scrollTo(0,0)}
+
+let cacheReady=false;function updateConnection(){let t=location.protocol==='file:'?'Fichier local · hors connexion':cacheReady?'Hors connexion prêt':navigator.onLine?'En ligne · cache en préparation':'Hors connexion';$('connection').textContent=t;if($('offlineStatus'))$('offlineStatus').textContent=t}window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);if('serviceWorker'in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{cacheReady=true;updateConnection()}).catch(()=>{$('connection').textContent='Cache non disponible : utiliser le fichier local.'})}window.addEventListener('DOMContentLoaded',render);
+</script><script>
+/* QRCode for JavaScript (c) 2009 Kazuhiko Arase, MIT license. */
+(function(){const mods={},cache={};
+mods['./QR8bitByte']=function(require,module,exports){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+mods['./QRBitBuffer']=function(require,module,exports){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+mods['./QRErrorCorrectLevel']=function(require,module,exports){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+mods['./QRMaskPattern']=function(require,module,exports){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+mods['./QRMath']=function(require,module,exports){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+mods['./QRMode']=function(require,module,exports){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+mods['./QRPolynomial']=function(require,module,exports){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+mods['./QRRSBlock']=function(require,module,exports){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+mods['./QRUtil']=function(require,module,exports){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+mods['./index']=function(require,module,exports){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function req(n){if(cache[n])return cache[n].exports;let m={exports:{}};cache[n]=m;mods[n](req,m,m.exports);return m.exports}window.QRCode=req("./index");})();
+</script></body></html>
